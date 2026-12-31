@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZenithOS — Ultra Low Latency Gaming Playbook for Windows 10 & 11</title>
+  <meta name="description" content="Download ZenithOS v1.0 Playbook by ZenithXSubhan. Drop background threads under 1000, lock 0.50ms timer resolution, boost GameLoop FPS, and customize Windows." />
+  <meta name="keywords" content="ZenithOS, ZenithOS download, ZenithOS Playbook, AME Wizard Playbook, ReviOS alternative, GameLoop 120 FPS OS, Zenith Control Tool, Windows Gaming OS" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: #090b10; color: #e6edf3; line-height: 1.6; overflow-x: hidden; }
+    a { text-decoration: none; }
+    
+    /* Navbar */
+    nav { display: flex; justify-content: space-between; align-items: center; padding: 18px 8%; background: rgba(9, 11, 16, 0.85); backdrop-filter: blur(12px); border-bottom: 1px solid #1c2230; position: sticky; top: 0; z-index: 100; }
+    .logo { font-size: 1.5rem; font-weight: 800; letter-spacing: 1px; color: #fff; }
+    .logo span { color: #00d2ff; }
+    .nav-links a { color: #9ba3b4; margin-left: 24px; font-weight: 600; font-size: 0.95rem; transition: 0.2s; }
+    .nav-links a:hover { color: #00d2ff; }
+
+    /* Hero Section */
+    .hero { text-align: center; padding: 80px 8% 60px; background: radial-gradient(circle at top, rgba(0, 210, 255, 0.14), transparent 60%); }
+    .badge { display: inline-block; padding: 6px 16px; background: rgba(0, 210, 255, 0.12); border: 1px solid rgba(0, 210, 255, 0.35); color: #00d2ff; border-radius: 50px; font-size: 0.85rem; font-weight: 700; margin-bottom: 20px; }
+    .hero h1 { font-size: 3.2rem; font-weight: 800; color: #fff; margin-bottom: 18px; line-height: 1.15; }
+    .hero h1 span { background: linear-gradient(90deg, #00d2ff, #3a7bd5); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p { max-width: 680px; margin: 0 auto 35px; color: #9ba3b4; font-size: 1.1rem; }
+
+    /* Buttons */
+    .btn-group { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+    .btn-primary { background: linear-gradient(90deg, #00d2ff, #0088cc); color: #000; font-weight: 800; padding: 14px 30px; border-radius: 10px; font-size: 1rem; transition: 0.25s; box-shadow: 0 0 25px rgba(0, 210, 255, 0.35); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 35px rgba(0, 210, 255, 0.6); }
+    .btn-secondary { background: #141822; color: #fff; border: 1px solid #283044; font-weight: 700; padding: 14px 28px; border-radius: 10px; font-size: 1rem; transition: 0.25s; }
+    .btn-secondary:hover { border-color: #00d2ff; color: #00d2ff; }
+
+    /* Stats / Before vs After */
+    .stats-container { max-width: 900px; margin: 40px auto; padding: 0 8%; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    .stat-card { background: #11151f; border: 1px solid #1f2636; border-radius: 14px; padding: 25px; text-align: center; }
+    .stat-card.highlight { border-color: #00d2ff; background: linear-gradient(180deg, rgba(0, 210, 255, 0.08), #11151f); }
+    .stat-card h3 { font-size: 0.95rem; color: #9ba3b4; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+    .stat-num { font-size: 2.3rem; font-weight: 800; color: #fff; }
+    .stat-card.highlight .stat-num { color: #00d2ff; }
+    .stat-sub { font-size: 0.85rem; color: #7d8597; margin-top: 6px; }
+
+    /* Features Grid */
+    .section { padding: 60px 8%; max-width: 1150px; margin: auto; }
+    .section-title { text-align: center; font-size: 2.1rem; font-weight: 800; margin-bottom: 40px; color: #fff; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; }
+    .card { background: #11151f; border: 1px solid #1e2536; padding: 26px; border-radius: 14px; transition: 0.25s; }
+    .card:hover { border-color: #00d2ff; transform: translateY(-4px); }
+    .card h3 { color: #00d2ff; font-size: 1.15rem; margin-bottom: 10px; }
+    .card p { color: #9ba3b4; font-size: 0.95rem; }
+
+    /* Install Steps */
+    .steps { background: #11151f; border: 1px solid #1e2536; border-radius: 16px; padding: 35px; }
+    .step-item { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 22px; }
+    .step-item:last-child { margin-bottom: 0; }
+    .step-num { background: #00d2ff; color: #000; font-weight: 800; min-width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .step-text h4 { color: #fff; font-size: 1.05rem; margin-bottom: 4px; }
+    .step-text p { color: #9ba3b4; font-size: 0.93rem; }
+
+    /* Paid Optimization Banner */
+    .cta-box { background: linear-gradient(135deg, #0d1b2a, #11151f); border: 1px solid #00d2ff; border-radius: 16px; padding: 40px 25px; text-align: center; margin-top: 40px; }
+    .cta-box h2 { font-size: 1.8rem; color: #fff; margin-bottom: 10px; }
+    .cta-box p { color: #9ba3b4; margin-bottom: 22px; }
+
+    footer { text-align: center; padding: 30px; border-top: 1px solid #1c2230; color: #6c7589; font-size: 0.9rem; margin-top: 50px; }
+    @media (max-width: 600px) { .hero h1 { font-size: 2.2rem; } .nav-links { display: none; } }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">ZENITH<span>OS</span></div>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#install">How to Install</a>
+      <a href="#service">Paid Setup</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="badge">⚡ ZenithOS Playbook v1.0 — Built for Gamers & Emulators</div>
+    <h1>Unleash Maximum FPS with <span>ZenithOS</span></h1>
+    <p>A lightweight, privacy-focused Windows 10 & 11 gaming playbook designed to slash background threads under 1000, eliminate input delay, and unlock peak GameLoop & PC performance.</p>
+    <div class="btn-group">
+      <a href="https://github.com" class="btn-primary">⬇ Download ZenithOS (.apbx)</a>
+      <a href="https://github.com" class="btn-secondary">⚙ Download AME Wizard</a>
+    </div>
+  </section>
+
+  <div class="stats-container">
+    <div class="stat-card">
+      <h3>Stock Windows</h3>
+      <div class="stat-num">210+</div>
+      <div class="stat-sub">Background Processes & 2,800+ Threads</div>
+    </div>
+    <div class="stat-card highlight">
+      <h3>ZenithOS v1.0</h3>
+      <div class="stat-num">~65</div>
+      <div class="stat-sub">Processes & Under 1,000 Threads</div>
+    </div>
+    <div class="stat-card highlight">
+      <h3>Input Latency</h3>
+      <div class="stat-num">0.50ms</div>
+      <div class="stat-sub">Locked Timer Resolution + Raw Input</div>
+    </div>
+  </div>
+
+  <section class="section" id="features">
+    <h2 class="section-title">Why Choose ZenithOS?</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>🚀 Under 1,000 Threads</h3>
+        <p>Disables 30+ unnecessary background services and optimizes SvcHost grouping so your CPU focuses 100% on your game.</p>
+      </div>
+      <div class="card">
+        <h3>🛠️ Built-in Zenith Control Tool</h3>
+        <p>Includes our custom GUI Control Panel to toggle SysMain, Windows Defender, Dark/Light UI, and kill stuck emulator processes in 1 click.</p>
+      </div>
+      <div class="card">
+        <h3>🎯 Zero Input Delay (0.50ms)</h3>
+        <p>Pre-configured with platform tick tweaks, ISLC auto-setup, MPO disabled, and 1:1 mouse acceleration removal for snappy aim.</p>
+      </div>
+      <div class="card">
+        <h3>🌐 Low Ping Network Tuning</h3>
+        <p>Removes Windows network throttling and optimizes TCP parameters for stable ping and zero packet loss in competitive matches.</p>
+      </div>
+      <div class="card">
+        <h3>🎨 Clean Custom Interface</h3>
+        <p>Comes with Dark Mode, Classic fast right-click menu, left-aligned taskbar, and optional Open-Shell Classic Start Menu.</p>
+      </div>
+      <div class="card">
+        <h3>🛡️ 100% Safe & Ban-Free</h3>
+        <p>Modifies only Windows system settings without touching any game files—completely safe for PUBG Mobile, GameLoop, and Valorant.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="install">
+    <h2 class="section-title">How to Install ZenithOS (3 Easy Steps)</h2>
+    <div class="steps">
+      <div class="step-item">
+        <div class="step-num">1</div>
+        <div class="step-text">
+          <h4>Download Both Files</h4>
+          <p>Download <strong>ZenithOS.apbx</strong> and <strong>AME Wizard</strong> from the buttons at the top of this page.</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">2</div>
+        <div class="step-text">
+          <h4>Disable Windows Defender Temporarily</h4>
+          <p>Open Windows Security &gt; Virus &amp; Threat Protection &gt; Manage Settings and turn off Real-time &amp; Tamper Protection.</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">3</div>
+        <div class="step-text">
+          <h4>Run AME Wizard &amp; Drag ZenithOS.apbx</h4>
+          <p>Extract and run AME Wizard as Administrator, drag <strong>ZenithOS.apbx</strong> inside, pick your options, and let your PC restart.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-box" id="service">
+      <h2>Need Remote PC & GameLoop Optimization?</h2>
+      <p>Don't want to do it yourself? Get 1-on-1 remote optimization via AnyDesk (Rs. 500 – Rs. 1,500 | JazzCash & EasyPaisa).</p>
+      <a href="https://wa.me." class="btn-primary">💬 Book Remote Setup on WhatsApp</a>
+    </div>
+  </section>
+
+  <footer>
